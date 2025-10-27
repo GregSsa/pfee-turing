@@ -1,0 +1,61 @@
+{
+  "machine": {
+    "name": "POC_V1_Arduino_Global",
+    "description": "Machine de Turing pédagogique complète combinant ADD, SUB et MUL.",
+    "author": "Projet ING3",
+    "version": "1.0",
+    "encoding": {
+      "bits_per_symbol": 4,
+      "alphabet_size": 15
+    }
+  },
+  "alphabet": [
+    { "symbol": "▢", "code": "0000" },
+    { "symbol": "0", "code": "0001" },
+    { "symbol": "1", "code": "0010" },
+    { "symbol": "2", "code": "0011" },
+    { "symbol": "3", "code": "0100" },
+    { "symbol": "4", "code": "0101" },
+    { "symbol": "5", "code": "0110" },
+    { "symbol": "6", "code": "0111" },
+    { "symbol": "7", "code": "1000" },
+    { "symbol": "8", "code": "1001" },
+    { "symbol": "9", "code": "1010" },
+    { "symbol": "+", "code": "1011" },
+    { "symbol": "-", "code": "1100" },
+    { "symbol": "*", "code": "1101" },
+    { "symbol": "=", "code": "1110" }
+  ],
+  "states": [
+    "S0",
+    "S_OP",
+    "S_ADD_0", "S_ADD_1", "S_ADD_2", "S_ADD_3",
+    "S_SUB_0", "S_SUB_1", "S_SUB_2", "S_SUB_3",
+    "S_MUL_0", "S_MUL_1", "S_MUL_2", "S_MUL_3", "S_MUL_4",
+    "S_HALT"
+  ],
+  "transitions": [
+    { "source": "S0", "read": "digit", "write": "same", "move": "➡️", "dest": "S0", "comment": "lecture du premier opérande A" },
+    { "source": "S0", "read": "+", "write": "+", "move": "➡️", "dest": "S_ADD_0", "comment": "appel sous-programme ADD" },
+    { "source": "S0", "read": "-", "write": "-", "move": "➡️", "dest": "S_SUB_0", "comment": "appel sous-programme SUB" },
+    { "source": "S0", "read": "*", "write": "*", "move": "➡️", "dest": "S_MUL_0", "comment": "appel sous-programme MUL" },
+
+    { "source": "S_ADD_0", "read": "digit", "write": "same", "move": "➡️", "dest": "S_ADD_0" },
+    { "source": "S_ADD_0", "read": "=", "write": "=", "move": "⬅️", "dest": "S_ADD_1", "comment": "retour vers fin de B" },
+    { "source": "S_ADD_1", "read": "digit", "write": "Σ", "move": "⬅️", "dest": "S_ADD_1", "comment": "addition A+B" },
+    { "source": "S_ADD_1", "read": "▢", "write": "▢", "move": "➡️", "dest": "S_HALT" },
+
+    { "source": "S_SUB_0", "read": "digit", "write": "same", "move": "➡️", "dest": "S_SUB_0" },
+    { "source": "S_SUB_0", "read": "=", "write": "=", "move": "⬅️", "dest": "S_SUB_1" },
+    { "source": "S_SUB_1", "read": "digit", "write": "diff", "move": "⬅️", "dest": "S_SUB_1", "comment": "soustraction A-B" },
+    { "source": "S_SUB_1", "read": "▢", "write": "▢", "move": "➡️", "dest": "S_HALT" },
+
+    { "source": "S_MUL_0", "read": "digit", "write": "same", "move": "➡️", "dest": "S_MUL_0" },
+    { "source": "S_MUL_0", "read": "=", "write": "=", "move": "⬅️", "dest": "S_MUL_1" },
+    { "source": "S_MUL_1", "read": "1", "write": "same", "move": "⬅️", "dest": "S_MUL_2", "comment": "si bit = 1 : ajouter A décalé" },
+    { "source": "S_MUL_1", "read": "0", "write": "same", "move": "⬅️", "dest": "S_MUL_3", "comment": "si bit = 0 : décaler" },
+    { "source": "S_MUL_2", "read": "digit", "write": "Σ", "move": "⬅️", "dest": "S_MUL_2", "comment": "addition partielle" },
+    { "source": "S_MUL_3", "read": "digit", "write": "same", "move": "⬅️", "dest": "S_MUL_1", "comment": "décalage gauche suivant" },
+    { "source": "S_MUL_3", "read": "▢", "write": "▢", "move": "➡️", "dest": "S_HALT" }
+  ]
+}

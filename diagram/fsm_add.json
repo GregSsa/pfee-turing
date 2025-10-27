@@ -1,0 +1,34 @@
+{
+  "name": "Machine_Turing_ADD",
+  "states": ["S0", "S1", "S2", "S3", "HALT"],
+  "transitions": [
+    {
+      "source": "S0",
+      "read": "+",
+      "write": "+",
+      "move": "➡️",
+      "dest": "S1"
+    },
+    {
+      "source": "S1",
+      "read": "=",
+      "write": "=",
+      "move": "⬅️",
+      "dest": "S2"
+    },
+    {
+      "source": "S2",
+      "read": "Σ",
+      "write": "Σ",
+      "move": "⬅️",
+      "dest": "S3"
+    },
+    {
+      "source": "S3",
+      "read": "▢",
+      "write": "▢",
+      "move": "➡️",
+      "dest": "HALT"
+    }
+  ]
+}

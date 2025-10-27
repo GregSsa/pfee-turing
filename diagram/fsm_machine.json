@@ -1,0 +1,73 @@
+{
+  "machine": {
+    "name": "POC_V1_Arduino_TuringMachine",
+    "description": "Machine de Turing pédagogique implémentée sur Arduino, capable d'effectuer ADD, SUB, MUL sur ruban papier à 1 tête.",
+    "cell_encoding_bits": 4,
+    "author": "Projet pédagogique ING3",
+    "version": "1.0"
+  },
+  "alphabet": [
+    { "symbol": "▢", "code": "0000", "hex": "0x0", "meaning": "case vide" },
+    { "symbol": "0", "code": "0001", "hex": "0x1" },
+    { "symbol": "1", "code": "0010", "hex": "0x2" },
+    { "symbol": "2", "code": "0011", "hex": "0x3" },
+    { "symbol": "3", "code": "0100", "hex": "0x4" },
+    { "symbol": "4", "code": "0101", "hex": "0x5" },
+    { "symbol": "5", "code": "0110", "hex": "0x6" },
+    { "symbol": "6", "code": "0111", "hex": "0x7" },
+    { "symbol": "7", "code": "1000", "hex": "0x8" },
+    { "symbol": "8", "code": "1001", "hex": "0x9" },
+    { "symbol": "9", "code": "1010", "hex": "0xA" },
+    { "symbol": "+", "code": "1011", "hex": "0xB", "meaning": "addition" },
+    { "symbol": "-", "code": "1100", "hex": "0xC", "meaning": "soustraction" },
+    { "symbol": "*", "code": "1101", "hex": "0xD", "meaning": "multiplication" },
+    { "symbol": "=", "code": "1110", "hex": "0xE", "meaning": "calculer" },
+    { "symbol": "RES", "code": "1111", "hex": "0xF", "meaning": "réservé" }
+  ],
+  "programs": [
+    {
+      "name": "ADD",
+      "description": "Addition de deux opérandes décimaux A et B sur un ruban, résultat écrit en place de A.",
+      "states": ["S0", "S10", "S11", "S12", "S13", "HALT"],
+      "transitions": [
+        { "source": "S0", "read": "digit", "write": "same", "move": "➡️", "dest": "S0", "comment": "lecture du premier opérande A" },
+        { "source": "S0", "read": "+", "write": "+", "move": "➡️", "dest": "S10", "comment": "opérateur + détecté" },
+        { "source": "S10", "read": "digit", "write": "same", "move": "➡️", "dest": "S10", "comment": "lecture du deuxième opérande B" },
+        { "source": "S10", "read": "=", "write": "=", "move": "⬅️", "dest": "S11", "comment": "début de calcul" },
+        { "source": "S11", "read": "digit", "write": "same", "move": "⬅️", "dest": "S12", "comment": "capture de B dans registre" },
+        { "source": "S12", "read": "digit", "write": "Σ", "move": "⬅️", "dest": "S12", "comment": "addition A + B avec retenue" },
+        { "source": "S12", "read": "▢", "write": "▢", "move": "➡️", "dest": "HALT", "comment": "fin du calcul, arrêt" }
+      ]
+    },
+    {
+      "name": "SUB",
+      "description": "Soustraction A - B, via complément à deux, signal de dépassement allume LED rouge.",
+      "states": ["S0", "S20", "S21", "S22", "HALT"],
+      "transitions": [
+        { "source": "S0", "read": "digit", "write": "same", "move": "➡️", "dest": "S0" },
+        { "source": "S0", "read": "-", "write": "-", "move": "➡️", "dest": "S20", "comment": "opérateur - détecté" },
+        { "source": "S20", "read": "digit", "write": "compl2", "move": "➡️", "dest": "S20", "comment": "application du complément à deux" },
+        { "source": "S20", "read": "=", "write": "=", "move": "⬅️", "dest": "S21" },
+        { "source": "S21", "read": "digit", "write": "diff", "move": "⬅️", "dest": "S21", "comment": "soustraction avec emprunt" },
+        { "source": "S21", "read": "▢", "write": "▢", "move": "➡️", "dest": "HALT", "comment": "résultat écrit, fin" }
+      ],
+      "overflow_flag": true
+    },
+    {
+      "name": "MUL",
+      "description": "Multiplication par décalage et addition répétée (classique shift+add).",
+      "states": ["S0", "S30", "S31", "S32", "S33", "S34", "HALT"],
+      "transitions": [
+        { "source": "S0", "read": "digit", "write": "same", "move": "➡️", "dest": "S0" },
+        { "source": "S0", "read": "*", "write": "*", "move": "➡️", "dest": "S30", "comment": "début de la multiplication" },
+        { "source": "S30", "read": "digit", "write": "same", "move": "➡️", "dest": "S30", "comment": "lecture de B" },
+        { "source": "S30", "read": "=", "write": "=", "move": "⬅️", "dest": "S31", "comment": "début du traitement multiplicatif" },
+        { "source": "S31", "read": "1", "write": "same", "move": "⬅️", "dest": "S32", "comment": "ajoute A décalé si bit = 1" },
+        { "source": "S31", "read": "0", "write": "same", "move": "⬅️", "dest": "S33", "comment": "passe au bit suivant" },
+        { "source": "S32", "read": "digit", "write": "Σ", "move": "⬅️", "dest": "S32", "comment": "addition partielle" },
+        { "source": "S33", "read": "digit", "write": "same", "move": "⬅️", "dest": "S31", "comment": "décalage gauche" },
+        { "source": "S33", "read": "▢", "write": "▢", "move": "➡️", "dest": "HALT", "comment": "fin du produit" }
+      ]
+    }
+  ]
+}
