@@ -1,0 +1,14 @@
+digraph SUB {
+	rankdir=LR size="8,5"
+	S0 [label=S0 shape=circle]
+	S20 [label=S20 shape=circle]
+	S21 [label=S21 shape=circle]
+	S22 [label=S22 shape=circle]
+	HALT [label=HALT shape=doublecircle]
+	S0 -> S0 [label="digit / same, ➡️"]
+	S0 -> S20 [label="- / -, ➡️"]
+	S20 -> S20 [label="digit / compl2, ➡️"]
+	S20 -> S21 [label="= / =, ⬅️"]
+	S21 -> S21 [label="digit / diff, ⬅️"]
+	S21 -> HALT [label="▢ / ▢, ➡️"]
+}

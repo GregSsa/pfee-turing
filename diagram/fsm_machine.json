@@ -1,9 +1,9 @@
 {
   "machine": {
     "name": "POC_V1_Arduino_TuringMachine",
-    "description": "Machine de Turing pédagogique implémentée sur Arduino, capable d'effectuer ADD, SUB, MUL sur ruban papier à 1 tête.",
+    "description": "Machine de Turing implémentée, capable d'effectuer ADD, SUB, MUL sur ruban papier (led) à 1 tête.",
     "cell_encoding_bits": 4,
-    "author": "Projet pédagogique ING3",
+    "author": "pfee ING3",
     "version": "1.0"
   },
   "alphabet": [

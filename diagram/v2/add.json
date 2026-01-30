@@ -1,0 +1,52 @@
+{
+    "name": "Machine_Turing_Add",
+    "description": "Machine de Turing arithmétique (addition de deux entiers décimaux sous forme x+y=)",
+    "alphabet": {
+        "0000": "▢",
+        "0001": "0",
+        "0010": "1",
+        "0011": "2",
+        "0100": "3",
+        "0101": "4",
+        "0110": "5",
+        "0111": "6",
+        "1000": "7",
+        "1001": "8",
+        "1010": "9",
+        "1011": "+",
+        "1110": "=",
+        "1111": "ERR"
+    },
+    "states": [
+        {"id": 0, "label": "S0: Aller jusqu'à '=' (lecture du 2e opérande)"},
+        {"id": 1, "label": "S1: Marquer le chiffre B et retourner chercher A"},
+        {"id": 2, "label": "S2: Lecture du chiffre A correspondant"},
+        {"id": 3, "label": "S3: Calcul de la somme colonne par colonne"},
+        {"id": 4, "label": "S4: Écriture du résultat et déplacement gauche"},
+        {"id": 5, "label": "S5: Gérer la retenue et préparer la colonne suivante"},
+        {"id": 6, "label": "S6: Nettoyage et écriture du résultat final"},
+        {"id": 255, "label": "HALT"}
+    ],
+    "transitions": [
+        {"from": 0, "read": "chiffre", "write": "identique", "move": "➡︎", "next": 0, "comment": "Avancer dans x ou y jusqu’à '='"},
+        {"from": 0, "read": "=", "write": "=", "move": "⬅︎", "next": 1, "comment": "Atteint '=' → se placer sur le dernier chiffre du 2e opérande"},
+        {"from": 1, "read": "chiffre B", "write": "#", "move": "⬅︎", "next": 2, "comment": "Marquer le chiffre B et aller chercher A"},
+        {"from": 1, "read": "+", "write": "+", "move": "⬅︎", "next": 3, "comment": "Aucun chiffre B restant → aller au calcul final"},
+
+        {"from": 2, "read": "chiffre A", "write": "identique", "move": "R", "next": 3, "comment": "Trouvé chiffre A → préparer addition"},
+        {"from": 2, "read": "+", "write": "+", "move": "R", "next": 3, "comment": "Pas de chiffre A → traiter comme 0"},
+
+        {"from": 3, "read": "#", "write": "Σ", "move": "⬅︎", "next": 4, "comment": "Écrire le chiffre de somme Σ et reculer"},
+
+        {"from": 4, "read": "chiffre", "write": "identique", "move": "⬅︎", "next": 5, "comment": "Revenir pour gérer la colonne suivante"},
+        {"from": 4, "read": "+", "write": "+", "move": "⬅︎", "next": 5, "comment": "Atteint séparateur, prêt pour colonne suivante"},
+
+        {"from": 5, "read": "chiffre", "write": "identique", "move": "➡︎", "next": 1, "comment": "Aller au prochain chiffre B à traiter"},
+        {"from": 5, "read": "▢", "write": "▢", "move": "➡︎", "next": 6, "comment": "Plus de chiffres → aller au nettoyage"},
+
+        {"from": 6, "read": "+", "write": "▢", "move": "➡︎", "next": 6, "comment": "Effacer opérateur +"},
+        {"from": 6, "read": "=", "write": "▢", "move": "➡︎", "next": 6, "comment": "Effacer symbole ="},
+        {"from": 6, "read": "chiffre", "write": "identique", "move": "➡︎", "next": 6, "comment": "Laisser uniquement le résultat"},
+        {"from": 6, "read": "▢", "write": "▢", "move": "N", "next": 255, "comment": "HALT"}
+    ]
+}

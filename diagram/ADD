@@ -1,0 +1,16 @@
+digraph ADD {
+	rankdir=LR size="8,5"
+	S0 [label=S0 shape=circle]
+	S10 [label=S10 shape=circle]
+	S11 [label=S11 shape=circle]
+	S12 [label=S12 shape=circle]
+	S13 [label=S13 shape=circle]
+	HALT [label=HALT shape=doublecircle]
+	S0 -> S0 [label="digit / same, ➡️"]
+	S0 -> S10 [label="+ / +, ➡️"]
+	S10 -> S10 [label="digit / same, ➡️"]
+	S10 -> S11 [label="= / =, ⬅️"]
+	S11 -> S12 [label="digit / same, ⬅️"]
+	S12 -> S12 [label="digit / Σ, ⬅️"]
+	S12 -> HALT [label="▢ / ▢, ➡️"]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Machine_Turing_Add_Sub",
+  "description": "Machine de Turing arithmétique : addition (+) et soustraction (−) — structure microcodée",
+  "alphabet": {
+    "0000": "▢",
+    "0001": "0",
+    "0010": "1",
+    "0011": "2",
+    "0100": "3",
+    "0101": "4",
+    "0110": "5",
+    "0111": "6",
+    "1000": "7",
+    "1001": "8",
+    "1010": "9",
+    "1011": "+",
+    "1100": "−",
+    "1101": "*",
+    "1110": "=",
+    "1111": "ERR"
+  },
+  "states": [
+    {"id": 0, "label": "S0: Lecture du 1er opérande"},
+    {"id": 10, "label": "S10: Lecture du 2e opérande"},
+    {"id": 11, "label": "S11: Revenir vers chiffre B"},
+    {"id": 12, "label": "S12: Capturer B"},
+    {"id": 13, "label": "S13: Addition colonne par colonne"},
+    {"id": 20, "label": "S20: Lecture du 2e opérande (soustraction)"},
+    {"id": 21, "label": "S21: Revenir vers chiffre B"},
+    {"id": 22, "label": "S22: Capturer B"},
+    {"id": 23, "label": "S23: Soustraction colonne par colonne"},
+    {"id": 30, "label": "S30: Multiplication (non implémentée ici)"},
+    {"id": 255, "label": "HALT"}
+  ],
+  "transitions": [
+    { "from": 0, "read": "chiffre A", "write": "identique", "move": "➡︎", "next": 0, "comment": "Toujours en lecture du 1er opérande" },
+    { "from": 0, "read": "+", "write": "+", "move": "➡︎", "next": 10, "comment": "Opérateur identifié (ADD)" },
+    { "from": 0, "read": "−", "write": "−", "move": "➡︎", "next": 20, "comment": "Opérateur identifié (SUB)" },
+    { "from": 0, "read": "*", "write": "*", "move": "➡︎", "next": 30, "comment": "Opérateur identifié (MUL)" },
+
+    { "from": 10, "read": "chiffre B", "write": "identique", "move": "➡︎", "next": 10, "comment": "Lecture du 2e opérande" },
+    { "from": 10, "read": "=", "write": "=", "move": "⬅︎", "next": 11, "comment": "Trouvé le '=' → retour vers B" },
+    { "from": 11, "read": "chiffre B", "write": "identique", "move": "⬅︎", "next": 12, "comment": "Capture du dernier chiffre B" },
+    { "from": 12, "read": "+", "write": "+", "move": "⬅︎", "next": 13, "comment": "Prêt pour l’addition" },
+    { "from": 13, "read": "chiffre A", "write": "Σ", "move": "⬅︎", "next": 13, "comment": "Addition avec retenue, écriture Σ" },
+    { "from": 13, "read": "▢", "write": "▢", "move": "➡︎", "next": 255, "comment": "HALT" },
+
+    { "from": 20, "read": "chiffre B", "write": "identique", "move": "➡︎", "next": 20, "comment": "Lecture du 2e opérande" },
+    { "from": 20, "read": "=", "write": "=", "move": "⬅︎", "next": 21, "comment": "Trouvé le '=' → retour vers B" },
+    { "from": 21, "read": "chiffre B", "write": "identique", "move": "⬅︎", "next": 22, "comment": "Capture du dernier chiffre B" },
+    { "from": 22, "read": "−", "write": "−", "move": "⬅︎", "next": 23, "comment": "Prêt pour la soustraction" },
+    { "from": 23, "read": "chiffre A", "write": "Δ", "move": "⬅︎", "next": 23, "comment": "Soustraction avec emprunt, écriture Δ" },
+    { "from": 23, "read": "▢", "write": "▢", "move": "➡︎", "next": 255, "comment": "HALT" }
+  ]
+}

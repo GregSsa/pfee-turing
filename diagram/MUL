@@ -1,0 +1,19 @@
+digraph MUL {
+	rankdir=LR size="8,5"
+	S0 [label=S0 shape=circle]
+	S30 [label=S30 shape=circle]
+	S31 [label=S31 shape=circle]
+	S32 [label=S32 shape=circle]
+	S33 [label=S33 shape=circle]
+	S34 [label=S34 shape=circle]
+	HALT [label=HALT shape=doublecircle]
+	S0 -> S0 [label="digit / same, ➡️"]
+	S0 -> S30 [label="* / *, ➡️"]
+	S30 -> S30 [label="digit / same, ➡️"]
+	S30 -> S31 [label="= / =, ⬅️"]
+	S31 -> S32 [label="1 / same, ⬅️"]
+	S31 -> S33 [label="0 / same, ⬅️"]
+	S32 -> S32 [label="digit / Σ, ⬅️"]
+	S33 -> S31 [label="digit / same, ⬅️"]
+	S33 -> HALT [label="▢ / ▢, ➡️"]
+}

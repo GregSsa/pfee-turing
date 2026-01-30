@@ -1,0 +1,23 @@
+digraph POC_V1_Arduino_Global {
+	rankdir=LR size="8,5" splines=true
+	S0 [label=S0 shape=circle]
+	S0 -> S0 [label="read: digit\nwrite: same\nmove: ➡️"]
+	S0 -> S_ADD_0 [label="read: +\nwrite: +\nmove: ➡️"]
+	S0 -> S_SUB_0 [label="read: -\nwrite: -\nmove: ➡️"]
+	S0 -> S_MUL_0 [label="read: *\nwrite: *\nmove: ➡️"]
+	S_ADD_0 -> S_ADD_0 [label="read: digit\nwrite: same\nmove: ➡️"]
+	S_ADD_0 -> S_ADD_1 [label="read: =\nwrite: =\nmove: ⬅️"]
+	S_ADD_1 -> S_ADD_1 [label="read: digit\nwrite: Σ\nmove: ⬅️"]
+	S_ADD_1 -> S_HALT [label="read: ▢\nwrite: ▢\nmove: ➡️"]
+	S_SUB_0 -> S_SUB_0 [label="read: digit\nwrite: same\nmove: ➡️"]
+	S_SUB_0 -> S_SUB_1 [label="read: =\nwrite: =\nmove: ⬅️"]
+	S_SUB_1 -> S_SUB_1 [label="read: digit\nwrite: diff\nmove: ⬅️"]
+	S_SUB_1 -> S_HALT [label="read: ▢\nwrite: ▢\nmove: ➡️"]
+	S_MUL_0 -> S_MUL_0 [label="read: digit\nwrite: same\nmove: ➡️"]
+	S_MUL_0 -> S_MUL_1 [label="read: =\nwrite: =\nmove: ⬅️"]
+	S_MUL_1 -> S_MUL_2 [label="read: 1\nwrite: same\nmove: ⬅️"]
+	S_MUL_1 -> S_MUL_3 [label="read: 0\nwrite: same\nmove: ⬅️"]
+	S_MUL_2 -> S_MUL_2 [label="read: digit\nwrite: Σ\nmove: ⬅️"]
+	S_MUL_3 -> S_MUL_1 [label="read: digit\nwrite: same\nmove: ⬅️"]
+	S_MUL_3 -> S_HALT [label="read: ▢\nwrite: ▢\nmove: ➡️"]
+}

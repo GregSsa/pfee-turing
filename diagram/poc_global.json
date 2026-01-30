@@ -27,12 +27,7 @@
     { "symbol": "=", "code": "1110" }
   ],
   "states": [
-    "S0",
-    "S_OP",
-    "S_ADD_0", "S_ADD_1", "S_ADD_2", "S_ADD_3",
-    "S_SUB_0", "S_SUB_1", "S_SUB_2", "S_SUB_3",
-    "S_MUL_0", "S_MUL_1", "S_MUL_2", "S_MUL_3", "S_MUL_4",
-    "S_HALT"
+    "S0"
   ],
   "transitions": [
     { "source": "S0", "read": "digit", "write": "same", "move": "➡️", "dest": "S0", "comment": "lecture du premier opérande A" },
