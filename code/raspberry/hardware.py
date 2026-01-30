@@ -67,6 +67,12 @@ class HardwareInterface:
             self.logger.error(f"Error parsing sensor data '{resp}': {e}")
             return None
 
+    def display_text(self, text):
+        # Truncate to 8 chars
+        clean_text = text[:8]
+        resp = self.send_command(f"D {clean_text}")
+        return resp == "ACK D"
+
     def close(self):
         if self.ser:
             self.ser.close()

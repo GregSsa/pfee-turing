@@ -110,6 +110,17 @@ class TuringMachine:
             if write_sym != read_sym and write_sym != '*': 
                  self.write_tape_symbol(write_sym)
             
+            # Update Display (MAX7219)
+            try:
+                state_num = int(self.state[1:]) if self.state.startswith('q') else 0
+            except ValueError: 
+                state_num = 0
+            
+            # Format: "II  SS" (Index, Space, State)
+            disp_str = f"{self.head_position:02d} {state_num:02d}"
+            if hasattr(self.hw, 'display_text'):
+                self.hw.display_text(disp_str)
+            
             # 4. Move
             if move_dir == 'R':
                 self.head_position += 1

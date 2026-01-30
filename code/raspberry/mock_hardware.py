@@ -52,6 +52,10 @@ class MockHardwareInterface:
         self.leds = [(0, 0, 0)] * self.tape_length
         self.logger.info("Mock Hardware Reset.")
 
+    def display_text(self, text):
+        print(f"[DISPLAY 8-SEG]: {text}")
+        return True
+
     def close(self):
         pass
 

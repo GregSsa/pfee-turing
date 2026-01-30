@@ -12,6 +12,14 @@
 #define PIN_DIR         5  
 #define PIN_ENABLE      12
 
+// MAX7219 Display
+#include "LedControl.h" // Need to install LedControl library
+#define PIN_DIN         8
+#define PIN_CLK         9
+#define PIN_CS          10
+LedControl lc = LedControl(PIN_DIN, PIN_CLK, PIN_CS, 1);
+
+
 // Sensors
 // VEML6040 uses I2C (SDA=A4, SCL=A5 on Uno)
 #define VEML6040_ADDR   0x10
@@ -49,6 +57,11 @@ void setup() {
 
   // Sensor Setup
   pinMode(PIN_SWITCH, INPUT_PULLUP);
+
+  // Display Setup
+  lc.shutdown(0, false);      // Wake up
+  lc.setIntensity(0, 8);      // Brightness (0-15)
+  lc.clearDisplay(0);
 
   Serial.println("READY");
 }
@@ -122,6 +135,22 @@ void loop() {
         FastLED.clear();
         FastLED.show();
         Serial.println("ACK C");
+    }
+    else if (type == 'D') {
+        // Format: D <text> (Max 8 chars)
+        String text = cmd.substring(2);
+        // Pad with spaces if needed? No, just print what we have left aligned or right?
+        // Let's assume left aligned (Digit 7 is left)
+        lc.clearDisplay(0);
+        int len = text.length();
+        for(int i=0; i<8; i++) {
+             if(i < len) {
+                 lc.setChar(0, 7-i, text.charAt(i), false);
+             } else {
+                 lc.setChar(0, 7-i, ' ', false);
+             }
+        }
+        Serial.println("ACK D");
     }
   }
 }

@@ -58,9 +58,6 @@ class BrainfuckRunner:
             # Move Hardware Tape to PC
             move_delta = pc - curr_hw_pos
             if move_delta != 0:
-                # We assume 1 step = 1 cell roughly for sim?
-                # Actually move_tape takes steps.
-                # If delta is +1, move +STEPS_PER_CELL
                 self.hw.move_tape(move_delta * STEPS_PER_CELL)
                 curr_hw_pos = pc
 
@@ -99,9 +96,16 @@ class BrainfuckRunner:
             print(f"Memory (Data): {mem_view}")
             print(f"               {ptr_view}")
 
+            # Update Display (MAX7219)
+            if hasattr(self.hw, 'display_text'):
+                # Show current cell + next cell
+                v1 = self.tape[self.ptr]
+                v2 = self.tape[(self.ptr+1)%self.tape_length]
+                disp_str = f"{v1:03d} {v2:03d}"
+                self.hw.display_text(disp_str)
+
             # Tape View (Physical - Shows Code)
             if hasattr(self.hw, 'print_tape'):
-                # Pass reversed cmd map for symbol lookup
                 reverse_map = {v: k for k, v in self.cmd_map.items()}
                 self.hw.print_tape(color_map=None, reverse_map=reverse_map)
 
